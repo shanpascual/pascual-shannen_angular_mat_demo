@@ -1,0 +1,109 @@
+<div class="card">
+  <div class="form-header">
+    <h1>Angular Material</h1>
+    <p>Reactive Form Submission</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" placeholder="Enter username">
+        <mat-error *ngIf="form.get('username')?.invalid">
+          Username is required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email Address</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="email@example.com">
+        <mat-error *ngIf="form.get('email')?.invalid">
+          Email is required and must be a valid email.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+        <button type="button" mat-icon-button matSuffix (click)="hidePassword = !hidePassword" [attr.aria-label]="'Toggle password visibility'">
+          <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="form.get('password')?.invalid">
+          Password is required and must be at least 8 characters long.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Full Address</mat-label>
+        <input matInput formControlName="address" placeholder="123 Pink St.">
+        <mat-error *ngIf="form.get('address')?.invalid">
+          Address is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="gender-section">
+      <label class="pink-label">Gender Selection</label>
+      <mat-radio-group formControlName="gender">
+        <mat-radio-button value="male">Male</mat-radio-button>
+        <mat-radio-button value="female">Female</mat-radio-button>
+        <mat-radio-button value="other">Other</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Appointment Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="appointmentDate">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Appointment Time</mat-label>
+        <input matInput [matTimepicker]="timePicker" formControlName="appointmentTime">
+        <mat-timepicker-toggle matIconSuffix [for]="timePicker"></mat-timepicker-toggle>
+        <mat-timepicker #timePicker></mat-timepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="slider-box full-width">
+      <label>Priority Level: {{form.value.priorityLevel}}%</label>
+      <mat-slider min="0" max="100" step="1" discrete>
+        <input matSliderThumb formControlName="priorityLevel">
+      </mat-slider>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Additional Notes</mat-label>
+      <textarea matInput formControlName="notes" rows="3"></textarea>
+      <mat-error *ngIf="form.get('notes')?.invalid">
+        Notes are required.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="progress-container" *ngIf="loadingProgress > 0 && loadingProgress < 100">
+      <mat-progress-bar mode="determinate" [value]="loadingProgress"></mat-progress-bar>
+    </div>
+
+    <button *ngIf="!submittedData" mat-flat-button class="submit-btn" type="submit" [disabled]="form.invalid">
+      Submit Project
+    </button>
+  </form>
+
+  <div *ngIf="submittedData" class="result-display" [@slideInOut]>
+    <h3>Submission Successful</h3>
+    <div class="result-grid">
+      <div class="result-item"><strong>User:</strong> <span>{{submittedData.username}}</span></div>
+      <div class="result-item"><strong>Email:</strong> <span>{{submittedData.email}}</span></div>
+      <div class="result-item"><strong>Address:</strong> <span>{{submittedData.address}}</span></div>
+      <div class="result-item"><strong>Gender:</strong> <span>{{submittedData.gender}}</span></div>
+      <div class="result-item"><strong>Priority:</strong> <span>{{submittedData.priorityLevel}}%</span></div>
+      <div class="result-item"><strong>Date:</strong> <span>{{submittedData.appointmentDate | date}}</span></div>
+      <div class="result-item"><strong>Time:</strong> <span>{{submittedData.appointmentTime | date:'shortTime'}}</span></div>
+      <div class="result-item"><strong>Notes:</strong> <span class="note-text">{{submittedData.notes}}</span></div>
+    </div>
+  </div>
+</div>

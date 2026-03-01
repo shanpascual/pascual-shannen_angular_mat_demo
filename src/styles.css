@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+  background-attachment: fixed;
+  
+  display: grid;
+  place-items: center; 
+  
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
